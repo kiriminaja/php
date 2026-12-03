@@ -24,3 +24,5 @@ composer.phar
 .phpunit.result.cache
 /.phpunit.cache
 phpunit.xml.bak
+
+.DS_Store
