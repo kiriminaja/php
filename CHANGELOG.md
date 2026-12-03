@@ -1,6 +1,50 @@
 # Changelog
 
 
+## 2.1.9
+
+[compare changes](https://github.com/kiriminaja/php/compare/2.1.2...2.1.9)
+
+### 🚀 Enhancements
+
+- Add runtime config and safe API diagnostics ([30fc8c0](https://github.com/kiriminaja/php/commit/30fc8c0))
+- Align SDK API handling across clients ([980d461](https://github.com/kiriminaja/php/commit/980d461))
+- Normalize profile API payloads ([70061f7](https://github.com/kiriminaja/php/commit/70061f7))
+
+### 🩹 Fixes
+
+- Unable to fetch balance properly (#59) ([690f864](https://github.com/kiriminaja/php/commit/690f864))
+
+### 💅 Refactors
+
+- Replace Guzzle with PSR-18 client ([9fb86d3](https://github.com/kiriminaja/php/commit/9fb86d3))
+- Implement custom validator logic ([74eb259](https://github.com/kiriminaja/php/commit/74eb259))
+
+### 🏡 Chore
+
+- Update composer dependencies ([56ee75b](https://github.com/kiriminaja/php/commit/56ee75b))
+- Bump version to 2.1.8 ([4f843df](https://github.com/kiriminaja/php/commit/4f843df))
+- Ignore macOS Finder metadata files ([de047b7](https://github.com/kiriminaja/php/commit/de047b7))
+- Automate tagged releases and update CI actions ([5aba047](https://github.com/kiriminaja/php/commit/5aba047))
+- Remove PHP HTTP discovery plugin config ([2bce280](https://github.com/kiriminaja/php/commit/2bce280))
+- Update version to 2.1.6 and allow plugins ([243bd17](https://github.com/kiriminaja/php/commit/243bd17))
+- Switch to ParaTest and track Composer lockfile ([5aa1293](https://github.com/kiriminaja/php/commit/5aa1293))
+- Release 2.1.4 ([af392c7](https://github.com/kiriminaja/php/commit/af392c7))
+- Release 2.1.3 ([0ab8faf](https://github.com/kiriminaja/php/commit/0ab8faf))
+- Bump guzzlehttp/guzzle from 7.12.1 to 8.0.1 in /example ([f717c92](https://github.com/kiriminaja/php/commit/f717c92))
+- Bump guzzlehttp/psr7 from 2.9.0 to 2.12.1 in /example ([dc6a140](https://github.com/kiriminaja/php/commit/dc6a140))
+- Bump guzzlehttp/guzzle from 7.10.0 to 7.12.1 in /example ([31fa9bc](https://github.com/kiriminaja/php/commit/31fa9bc))
+
+### Other Changes
+
+- Chorechore: Bump version to 2.1.5 ([ffd3447](https://github.com/kiriminaja/php/commit/ffd3447))
+
+### ❤️ Contributors
+
+- Yanuar ([@yanuaraditia](https://github.com/yanuaraditia))
+- dependabot[bot] ([@dependabot[bot]](https://github.com/dependabot[bot]))
+
+
 ## 2.1.2
 
 [compare changes](https://github.com/kiriminaja/php/compare/2.1.1...2.1.2)
@@ -12,6 +56,10 @@
 ### 📖 Documentation
 
 - Return jsdoc ([b2c59e0](https://github.com/kiriminaja/php/commit/b2c59e0))
+
+### 🏡 Chore
+
+- V2.1.2 ([4e3e777](https://github.com/kiriminaja/php/commit/4e3e777))
 
 ### ❤️ Contributors
 
@@ -51,18 +99,10 @@
 ### 🚀 Enhancements
 
 - Add Laravel integration with cache store support ([c380a59](https://github.com/kiriminaja/php/commit/c380a59))
-- Remove const since it doesn't supported on older php ([630cf2d](https://github.com/kiriminaja/php/commit/630cf2d))
-- Add support for custom base URL in KiriminAjaConfig ([83d2cbf](https://github.com/kiriminaja/php/commit/83d2cbf))
-- Add ExpressService, InstantService, and InstantVehicle enums ([02bf365](https://github.com/kiriminaja/php/commit/02bf365))
-- Improve readme ([2141837](https://github.com/kiriminaja/php/commit/2141837))
-- Add example project ([0af0bb2](https://github.com/kiriminaja/php/commit/0af0bb2))
 
 ### 🩹 Fixes
 
 - Update config reference for Laravel cache store support ([df17ef9](https://github.com/kiriminaja/php/commit/df17ef9))
-- Backward compability issues ([4b681ad](https://github.com/kiriminaja/php/commit/4b681ad))
-- Rc on pr review ([5ea9ac3](https://github.com/kiriminaja/php/commit/5ea9ac3))
-- Adjust formatting of available routes in README ([27877fe](https://github.com/kiriminaja/php/commit/27877fe))
 
 ### 💅 Refactors
 
@@ -79,13 +119,11 @@
 ### 🏡 Chore
 
 - V2.1.0 ([80c2c87](https://github.com/kiriminaja/php/commit/80c2c87))
-- Update changelog for v2.0.0 release ([965ecfe](https://github.com/kiriminaja/php/commit/965ecfe))
 
 ### Other Changes
 
 - Update src/Contracts/CacheStoreContract.php ([b3df160](https://github.com/kiriminaja/php/commit/b3df160))
 - Update src/Base/Config/Cache/LaravelCacheStore.php ([4fced52](https://github.com/kiriminaja/php/commit/4fced52))
-- Refactor!: remove useInstant constructor since base-url already support all ([ef60043](https://github.com/kiriminaja/php/commit/ef60043))
 
 ### ❤️ Contributors
 
@@ -97,9 +135,28 @@
 
 [compare changes](https://github.com/kiriminaja/php/compare/1.3.4...2.0.0)
 
+### 🚀 Enhancements
+
+- Remove const since it doesn't supported on older php ([630cf2d](https://github.com/kiriminaja/php/commit/630cf2d))
+- Add support for custom base URL in KiriminAjaConfig ([83d2cbf](https://github.com/kiriminaja/php/commit/83d2cbf))
+- Add ExpressService, InstantService, and InstantVehicle enums ([02bf365](https://github.com/kiriminaja/php/commit/02bf365))
+- Improve readme ([2141837](https://github.com/kiriminaja/php/commit/2141837))
+- Add example project ([0af0bb2](https://github.com/kiriminaja/php/commit/0af0bb2))
+
+### 🩹 Fixes
+
+- Backward compability issues ([4b681ad](https://github.com/kiriminaja/php/commit/4b681ad))
+- Rc on pr review ([5ea9ac3](https://github.com/kiriminaja/php/commit/5ea9ac3))
+- Adjust formatting of available routes in README ([27877fe](https://github.com/kiriminaja/php/commit/27877fe))
+
 ### 🏡 Chore
 
+- Update changelog for v2.0.0 release ([965ecfe](https://github.com/kiriminaja/php/commit/965ecfe))
 - V2.0.0 ([f7353c5](https://github.com/kiriminaja/php/commit/f7353c5))
+
+### Other Changes
+
+- Refactor!: remove useInstant constructor since base-url already support all ([ef60043](https://github.com/kiriminaja/php/commit/ef60043))
 
 ### ❤️ Contributors
 
@@ -138,20 +195,11 @@
 
 ## 1.3.3
 
-[compare changes](https://github.com/kiriminaja/php/compare/1.3.2...1.3.3)
+[compare changes](https://github.com/kiriminaja/php/compare/1.3.1...1.3.3)
 
 ### 🚀 Enhancements
 
 - Bump version to 1.3.3 ([8d217a6](https://github.com/kiriminaja/php/commit/8d217a6))
-
-### ❤️ Contributors
-
-- Yanuar Aditia ([@yanuaraditia](https://github.com/yanuaraditia))
-
-
-## 1.3.2
-
-[compare changes](https://github.com/kiriminaja/php/compare/1.3.1...1.3.2)
 
 ### 📖 Documentation
 
