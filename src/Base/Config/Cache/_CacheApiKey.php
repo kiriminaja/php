@@ -16,7 +16,7 @@ class _CacheApiKey
     public function setKey($apiKey): void
     {
         if (!is_string($apiKey)) throw new \Exception("api key must be string");
-        Cache::setCache(self::$key, $apiKey);
+        RuntimeConfiguration::set(self::$key, $apiKey);
     }
 
     /**
@@ -26,7 +26,7 @@ class _CacheApiKey
      */
     public function getKey(): mixed
     {
-        return Cache::getCache(self::$key);
+        return RuntimeConfiguration::get(self::$key);
     }
 
 }

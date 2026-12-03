@@ -19,6 +19,7 @@ class KiriminAjaServiceProviderTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        KiriminAjaConfig::resetRuntimeConfiguration();
         Cache::resetStore();
         $this->app = new Container();
         Container::setInstance($this->app);
@@ -27,6 +28,7 @@ class KiriminAjaServiceProviderTest extends TestCase
     protected function tearDown(): void
     {
         Mockery::close();
+        KiriminAjaConfig::resetRuntimeConfiguration();
         Cache::resetStore();
         Container::setInstance(null);
         parent::tearDown();

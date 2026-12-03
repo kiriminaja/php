@@ -46,6 +46,19 @@ $provinces = KiriminAja::getProvince();
 | `KiriminAjaConfig::setCacheDirectory($path)` | Custom cache directory (useful if /tmp is not writable) |
 | `KiriminAjaConfig::disableCache()`           | Disable file-based caching entirely                     |
 
+Explicit mode, API key, and base URL setters take precedence in the current PHP
+request/process, even when caching is disabled or a cache write fails. When no
+explicit value has been set, the SDK still reads the configured cache for backward
+compatibility. Cache storage is best-effort persistence, not configuration authority.
+
+In long-running workers or tests, call
+`KiriminAjaConfig::resetRuntimeConfiguration()` between jobs/tenants, then configure
+the next job explicitly. This clears only local overrides: it does **not** delete
+persisted cache values or reset the cache store. `Cache::resetStore()` likewise
+resets only the cache backend, not explicit configuration. To avoid falling back to
+another tenant's persisted credentials, disable caching or use a tenant-specific
+cache backend/prefix and explicitly set all configuration for each job.
+
 ```php
 // Custom cache directory
 KiriminAjaConfig::setCacheDirectory(__DIR__ . '/kiriminaja-cache');
@@ -522,3 +535,18 @@ notes. Existing releases are left unchanged on reruns.
 To publish or retry an existing tag manually, select **Release → Run workflow**
 in GitHub Actions and enter the tag (for example, `2.1.7`). The workflow only
 publishes existing tags; it does not bump versions or create commits or tags.
+
+### Low-level request diagnostics
+
+`Api` continues to return `[true, array]` for valid JSON object envelopes and
+`[false, string]` for request/HTTP/JSON failures. Top-level scalars, null, and lists
+are rejected; nested lists in object envelopes are preserved. Exception messages
+and upstream HTTP error bodies are not returned as failure text.
+
+`$api->getLastRequestDiagnostics()` returns only `http_status` (integer or null)
+and `error_code` (null, `http_error`, `invalid_json`, `unexpected_response`, or
+`request_failed`) for the last request on that instance. It resets for every
+request and contains no credentials, upstream body, or exception details. This is
+transport-level diagnostics, not API business-status validation. Integrations
+must validate the expected response schema/business status and show their own
+fixed, localized admin error messages rather than echoing upstream response fields.

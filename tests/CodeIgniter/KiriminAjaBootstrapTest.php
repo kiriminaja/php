@@ -40,11 +40,13 @@ class KiriminAjaBootstrapTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        SdkConfig::resetRuntimeConfiguration();
         Cache::resetStore();
     }
 
     protected function tearDown(): void
     {
+        SdkConfig::resetRuntimeConfiguration();
         Cache::resetStore();
         parent::tearDown();
     }

@@ -3,12 +3,23 @@
 namespace KiriminAja\Base\Config;
 
 use KiriminAja\Base\Config\Cache\Cache;
+use KiriminAja\Base\Config\Cache\RuntimeConfiguration;
 use KiriminAja\Base\Config\Cache\_CacheApiKey;
 use KiriminAja\Base\Config\Cache\_CacheBaseUrl;
 use KiriminAja\Base\Config\Cache\_CacheMode;
 use KiriminAja\Base\Config\Cache\_ModeApiKey;
 
 class KiriminAjaConfig {
+
+    /**
+     * Forget explicit process-local configuration without deleting persisted cache.
+     * Call between tenants/jobs in long-running workers, then configure the next job.
+     */
+    public static function resetRuntimeConfiguration(): void
+    {
+        RuntimeConfiguration::reset();
+    }
+
 
     /**
      * Configure the directory used for file-based caching.

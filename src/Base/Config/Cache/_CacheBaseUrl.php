@@ -18,7 +18,7 @@ class _CacheBaseUrl
         if (!is_string($baseUrl) || empty($baseUrl)) {
             throw new \Exception("base url must be a non-empty string");
         }
-        Cache::setCache(self::$key, rtrim($baseUrl, '/'));
+        RuntimeConfiguration::set(self::$key, rtrim($baseUrl, '/'));
     }
 
     /**
@@ -28,7 +28,7 @@ class _CacheBaseUrl
      */
     public function getBaseUrl(): ?string
     {
-        return Cache::getCache(self::$key);
+        return RuntimeConfiguration::get(self::$key);
     }
 
     /**
@@ -38,6 +38,6 @@ class _CacheBaseUrl
      */
     public function clearBaseUrl(): void
     {
-        Cache::remove(self::$key);
+        RuntimeConfiguration::clear(self::$key);
     }
 }

@@ -26,7 +26,7 @@ class _CacheMode
     public function setMode($mode): void
     {
         if (!in_array($mode, self::allowedMode())) throw new \Exception("Mode not allowed, allowed mode " . json_encode(self::allowedMode()) . ", your mode $mode");
-        Cache::setCache(self::$key, $mode);
+        RuntimeConfiguration::set(self::$key, $mode);
     }
 
     /**
@@ -36,7 +36,7 @@ class _CacheMode
      */
     public function getMode(): mixed
     {
-        return Cache::getCache(self::$key) ?? Mode::Staging;
+        return RuntimeConfiguration::get(self::$key) ?? Mode::Staging;
     }
 }
 

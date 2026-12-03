@@ -12,6 +12,19 @@ use Psr\Http\Message\RequestInterface;
 
 trait ApiOptions
 {
+    /** @var array{http_status: ?int, error_code: ?string} */
+    private array $lastRequestDiagnostics = ['http_status' => null, 'error_code' => null];
+
+    /**
+     * Safe diagnostics for the last request on this client; never includes response bodies or exceptions.
+     *
+     * @return array{http_status: ?int, error_code: ?string}
+     */
+    public function getLastRequestDiagnostics(): array
+    {
+        return $this->lastRequestDiagnostics;
+    }
+
     /**
      * Getter base url
      *
@@ -55,7 +68,7 @@ trait ApiOptions
      */
     protected function url($endpoint): string
     {
-        return self::baseURL() . $endpoint;
+        return self::baseURL() . ltrim($endpoint, '/');
     }
 
     /**
@@ -86,7 +99,7 @@ trait ApiOptions
         $factory = new Psr17Factory();
         $request = $factory->createRequest($method, $url);
 
-        foreach (self::getHeaders() as $name => $value) {
+        foreach (static::getHeaders() as $name => $value) {
             $request = $request->withHeader($name, $value);
         }
 
@@ -102,11 +115,28 @@ trait ApiOptions
     {
         $response = $this->client()->sendRequest($request);
 
+        $this->lastRequestDiagnostics['http_status'] = $response->getStatusCode();
+
         if ($response->getStatusCode() >= 400) {
+            $this->lastRequestDiagnostics['error_code'] = 'http_error';
             return [false, "HTTP request failed with status code {$response->getStatusCode()}"];
         }
 
-        return [true, json_decode((string) $response->getBody(), true)];
+        try {
+            $body = (string) $response->getBody();
+            $decoded = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $e) {
+            $this->lastRequestDiagnostics['error_code'] = 'invalid_json';
+            return [false, 'Invalid JSON response'];
+        }
+
+        // API responses are object envelopes. Lists belong inside those envelopes.
+        if (!is_object($decoded)) {
+            $this->lastRequestDiagnostics['error_code'] = 'unexpected_response';
+            return [false, 'Unexpected JSON response type'];
+        }
+
+        return [true, json_decode($body, true, 512, JSON_THROW_ON_ERROR)];
     }
 
     /**
@@ -119,10 +149,12 @@ trait ApiOptions
      */
     protected function request($method, $endpoint, $data): array
     {
+        $this->lastRequestDiagnostics = ['http_status' => null, 'error_code' => null];
         try {
             return $this->send($this->createRequest($method, $endpoint, $data));
         } catch (\Throwable $e) {
-            return [false, $e->getMessage()];
+            $this->lastRequestDiagnostics['error_code'] = 'request_failed';
+            return [false, 'HTTP request failed'];
         }
     }
 
@@ -136,10 +168,12 @@ trait ApiOptions
      */
     protected function requestWithQuery(string $method, string $endpoint, ?array $query = null): array
     {
+        $this->lastRequestDiagnostics = ['http_status' => null, 'error_code' => null];
         try {
             return $this->send($this->createRequest($method, $endpoint, $query, true));
         } catch (\Throwable $e) {
-            return [false, $e->getMessage()];
+            $this->lastRequestDiagnostics['error_code'] = 'request_failed';
+            return [false, 'HTTP request failed'];
         }
     }
 }
